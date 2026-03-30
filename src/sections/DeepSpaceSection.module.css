@@ -1,0 +1,202 @@
+.section {
+  position: relative;
+  min-height: 320vh;
+}
+
+.pin {
+  min-height: 100vh;
+}
+
+.inner {
+  width: var(--container);
+  margin: 0 auto;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr) minmax(18rem, 0.7fr);
+  gap: 1.5rem;
+  align-items: center;
+  padding: clamp(5rem, 8vw, 7rem) 0;
+  background-image:
+    radial-gradient(circle at 20% 18%, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px),
+    radial-gradient(circle at 76% 38%, rgba(140, 211, 255, 0.16) 0 1px, transparent 1px),
+    radial-gradient(circle at 42% 74%, rgba(255, 255, 255, 0.12) 0 1px, transparent 1px);
+  background-size: 260px 260px, 320px 320px, 420px 420px;
+}
+
+.copy {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.progressHud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.progressHud > div {
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(140, 211, 255, 0.12);
+  background: rgba(8, 13, 27, 0.72);
+}
+
+.hudLabel {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hudValue {
+  margin: 0.45rem 0 0;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+}
+
+.visual {
+  position: relative;
+  min-height: 38rem;
+  display: grid;
+  place-items: center;
+}
+
+.spacecraft {
+  position: absolute;
+  width: 12rem;
+  height: 12rem;
+  display: grid;
+  place-items: center;
+}
+
+.core {
+  width: 6rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #dbe8ff, #98b4df 70%, #64789f);
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.16);
+}
+
+.panelLeft,
+.panelRight {
+  position: absolute;
+  width: 4.2rem;
+  height: 1.8rem;
+  border-radius: 0.4rem;
+  background:
+    linear-gradient(180deg, rgba(140, 211, 255, 0.42), rgba(19, 46, 90, 0.9)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 2px, transparent 2px 8px);
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.panelLeft {
+  left: -4rem;
+}
+
+.panelRight {
+  right: -4rem;
+}
+
+.nozzle {
+  position: absolute;
+  bottom: 3.2rem;
+  width: 1rem;
+  height: 2rem;
+  border-radius: 0 0 0.6rem 0.6rem;
+  background: linear-gradient(180deg, #90a3c5, #56667e);
+}
+
+.hotspot {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  background: transparent;
+  border: 0;
+  color: var(--text-strong);
+  transform: translate(-50%, -50%);
+}
+
+.hotspotPulse {
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 211, 255, 0.44);
+  background: radial-gradient(circle, rgba(87, 182, 255, 0.44), rgba(87, 182, 255, 0.08));
+  box-shadow: 0 0 40px rgba(87, 182, 255, 0.22);
+}
+
+.hotspotActive .hotspotPulse,
+.hotspot:hover .hotspotPulse,
+.hotspot:focus-visible .hotspotPulse {
+  border-color: rgba(255, 173, 82, 0.6);
+  background: radial-gradient(circle, rgba(255, 173, 82, 0.48), rgba(255, 173, 82, 0.08));
+}
+
+.hotspot:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.4);
+  outline-offset: 6px;
+}
+
+.hotspotLabel {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.panel {
+  padding: 1.4rem;
+  border: 1px solid rgba(140, 211, 255, 0.16);
+  border-radius: var(--radius-xl);
+  background: rgba(8, 12, 26, 0.76);
+  box-shadow: var(--shadow-soft);
+}
+
+.panelKicker,
+.panelMetric {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.panelTitle {
+  margin: 0.6rem 0;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
+.panelCopy {
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+  line-height: 1.7;
+}
+
+@media (max-width: 1200px) {
+  .inner {
+    grid-template-columns: 1fr;
+  }
+
+  .panel {
+    max-width: 34rem;
+  }
+}
+
+@media (max-width: 960px) {
+  .section {
+    min-height: auto;
+    padding: var(--section-gap) 0;
+  }
+
+  .inner {
+    min-height: auto;
+  }
+
+  .progressHud {
+    grid-template-columns: 1fr;
+  }
+}

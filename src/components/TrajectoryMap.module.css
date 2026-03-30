@@ -1,0 +1,77 @@
+.frame {
+  position: relative;
+  width: min(30rem, 100%);
+  aspect-ratio: 1.45;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+}
+
+.pathBase {
+  fill: none;
+  stroke: rgba(215, 223, 241, 0.14);
+  stroke-width: 2;
+  stroke-dasharray: 10 12;
+}
+
+.pathGlow {
+  fill: none;
+  stroke: url(#trajectoryGradient);
+  stroke-width: 3;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 18px rgba(87, 182, 255, 0.45));
+}
+
+.planet {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.earth {
+  bottom: 9%;
+  left: 4%;
+  width: 3rem;
+  height: 3rem;
+  background: radial-gradient(circle at 35% 35%, #9de2ff, #266dff 62%, #0a1736);
+  box-shadow: 0 0 35px rgba(87, 182, 255, 0.45);
+}
+
+.mars {
+  top: 24%;
+  right: 5%;
+  width: 3.4rem;
+  height: 3.4rem;
+  background: radial-gradient(circle at 30% 30%, #ffd6ab, #ff8b4d 58%, #4d1a14);
+  box-shadow: 0 0 40px rgba(255, 122, 61, 0.28);
+}
+
+.marker {
+  position: absolute;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c9efff, #ffb160);
+  box-shadow: 0 0 28px rgba(140, 211, 255, 0.5);
+  transform: translate(-50%, -50%);
+}
+
+.labelEarth,
+.labelMars {
+  position: absolute;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.labelEarth {
+  bottom: -0.2rem;
+  left: 4%;
+}
+
+.labelMars {
+  top: 0.4rem;
+  right: 3%;
+}

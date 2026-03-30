@@ -1,0 +1,80 @@
+.section {
+  position: relative;
+  padding: clamp(5rem, 10vw, 8rem) 0 clamp(8rem, 12vw, 10rem);
+}
+
+.inner {
+  width: var(--container);
+  margin: 0 auto;
+}
+
+.panel {
+  padding: clamp(1.8rem, 4vw, 2.8rem);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(215, 223, 241, 0.1);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(87, 182, 255, 0.14), transparent 20%),
+    radial-gradient(circle at 85% 20%, rgba(255, 173, 82, 0.14), transparent 18%),
+    linear-gradient(180deg, rgba(8, 13, 27, 0.92), rgba(16, 13, 17, 0.84));
+  box-shadow: var(--shadow-soft);
+}
+
+.eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--cyan-300);
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  max-width: 17ch;
+  color: var(--text-strong);
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1.04;
+}
+
+.copy {
+  margin: 1.2rem 0 0;
+  max-width: 40rem;
+  color: var(--text-primary);
+  line-height: 1.75;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.primaryAction,
+.secondaryAction {
+  padding: 0.9rem 1.2rem;
+  border-radius: 999px;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease;
+}
+
+.primaryAction {
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, rgba(87, 182, 255, 0.95), rgba(255, 173, 82, 0.9));
+  color: #08111f;
+  font-weight: 800;
+}
+
+.secondaryAction {
+  border: 1px solid var(--border-soft);
+  background: rgba(8, 12, 25, 0.58);
+  color: var(--text-strong);
+}
+
+.primaryAction:hover,
+.secondaryAction:hover,
+.primaryAction:focus-visible,
+.secondaryAction:focus-visible {
+  transform: translateY(-2px);
+}

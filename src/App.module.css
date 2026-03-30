@@ -1,0 +1,26 @@
+.skipLink {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 50;
+  padding: 0.8rem 1rem;
+  border-radius: 999px;
+  background: rgba(9, 14, 30, 0.9);
+  color: var(--text-strong);
+  border: 1px solid var(--border-strong);
+  transform: translateY(-140%);
+  transition: transform 180ms ease;
+}
+
+.skipLink:focus {
+  transform: translateY(0);
+}
+
+.shell {
+  min-height: 100vh;
+}
+
+.main {
+  position: relative;
+  overflow: clip;
+}
